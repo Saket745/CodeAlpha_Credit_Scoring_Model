@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (large files)
+data/*.csv
+data/*.xlsx
+data/*.zip
+!data/.gitkeep
+
+# Models (large files)
+models/*.pkl
+models/*.joblib
+!models/.gitkeep
+
+# Environment
+.env
