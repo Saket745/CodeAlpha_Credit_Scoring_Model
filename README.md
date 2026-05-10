@@ -22,6 +22,50 @@ Financial institutions need to assess whether a loan applicant is creditworthy b
 - **matplotlib / seaborn** — Visualization
 - **joblib** — Model persistence
 
+## 🏗️ Architecture Workflow
+
+```mermaid
+graph TD
+    subgraph Data Acquisition
+        A[download_data.py] -->|Downloads| B[(Raw Data: german.data)]
+        B -->|Preprocesses| C[(Processed Data: german_credit.csv)]
+    end
+
+    subgraph Feature Engineering
+        C -->|Input Data| D[feature_engineering.py]
+        D -->|Feature Scaling & Encoding| E[(X_train, X_test, y_train, y_test)]
+        D -->|Saves Preprocessors| S1[scaler.joblib & encoder.joblib]
+    end
+
+    subgraph Model Training
+        E -->|Feeds Data| F[model.py]
+        F -->|Trains Models| G1(Logistic Regression)
+        F -->|Trains Models| G2(Decision Tree)
+        F -->|Trains Models| G3(Random Forest)
+        
+        G1 -->|Saves Best Model| S2[logistic_regression.joblib]
+        G2 -->|Saves Best Model| S3[decision_tree.joblib]
+        G3 -->|Saves Best Model| S4[random_forest.joblib]
+    end
+
+    subgraph Inference & Prediction
+        S1 -->|Loads| P[prediction_pipeline.py]
+        S2 -->|Loads| P
+        S3 -->|Loads| P
+        S4 -->|Loads| P
+        
+        U((New User Data)) --> P
+        P -->|Outputs| O{Credit Risk Prediction: Good/Bad}
+    end
+
+    classDef python fill:#f9f0ff,stroke:#333,stroke-width:1px;
+    classDef data fill:#e6f7ff,stroke:#333,stroke-width:1px;
+    classDef model fill:#fff2e8,stroke:#333,stroke-width:1px;
+    class A,D,F,P python;
+    class B,C,E data;
+    class G1,G2,G3,S1,S2,S3,S4 model;
+```
+
 ## 📁 Project Structure
 
 ```

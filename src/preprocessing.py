@@ -36,7 +36,7 @@ def handle_outliers(df: pd.DataFrame, cols: list = None, method: str = 'iqr') ->
         upper = q3 + 1.5 * iqr
         before = ((df[col] < lower) | (df[col] > upper)).sum()
         df[col] = df[col].clip(lower=lower, upper=upper)
-        print(f"  {col}: capped {before} outliers (range: {lower:.1f} — {upper:.1f})")
+        print(f"  {col}: capped {before} outliers (range: {lower:.1f} - {upper:.1f})")
     return df
 
 
@@ -44,14 +44,14 @@ def encode_target(df: pd.DataFrame, target_col: str = 'class') -> pd.DataFrame:
     """Encode target: good=1, bad=0."""
     df = df.copy()
     df[target_col] = df[target_col].map({'good': 1, 'bad': 0})
-    print(f"Target encoded: good→1, bad→0")
+    print(f"Target encoded: good->1, bad->0")
     return df
 
 
 def encode_categoricals(df: pd.DataFrame, target_col: str = 'class') -> pd.DataFrame:
     """One-hot encode categorical features (drop first to avoid multicollinearity)."""
     df = df.copy()
-    cat_cols = df.select_dtypes(include='object').columns.tolist()
+    cat_cols = df.select_dtypes(include=['object', 'category']).columns.tolist()
     if target_col in cat_cols:
         cat_cols.remove(target_col)
 
