@@ -6,77 +6,113 @@ A machine learning system that predicts creditworthiness based on financial hist
 
 Financial institutions need to assess whether a loan applicant is creditworthy before approving a loan. This project builds a **binary classification model** that predicts credit risk using features like income, debt levels, payment history, and employment data.
 
+## 📊 Dataset
+
+- **Source:** German Credit Dataset (UCI/OpenML — Statlog)
+- **Records:** 1,000
+- **Features:** 21 (7 numerical, 13 categorical + 1 target)
+- **Target:** Credit Risk (`good` = 70%, `bad` = 30%)
+- **Class Imbalance:** 2.33:1 ratio — handled with `class_weight='balanced'`
+
 ## 🛠️ Tech Stack
 
-- **Python 3.11+**
-- **pandas** — Data manipulation
-- **numpy** — Numerical computing
+- **Python 3.14** — Runtime
+- **pandas / numpy** — Data manipulation
 - **scikit-learn** — ML models & evaluation
 - **matplotlib / seaborn** — Visualization
-- **xgboost** *(optional)* — Gradient boosting
-- **shap** *(optional)* — Model explainability
+- **joblib** — Model persistence
 
 ## 📁 Project Structure
 
 ```
 Task 1/
-├── data/                  # Raw & processed datasets
-├── notebooks/             # Jupyter notebooks (EDA, modeling)
-├── models/                # Saved trained models (.pkl / .joblib)
-├── src/                   # Reusable Python scripts & utilities
-├── visualizations/        # Saved plots and charts
+├── CLAUDE.md              # Agent instructions (Agentic Coding)
+├── README.md              # This file
 ├── requirements.txt       # Python dependencies
-└── README.md              # This file
+├── data/
+│   ├── raw/               # Original dataset (immutable)
+│   └── processed/         # Cleaned & engineered data
+├── notebooks/
+│   ├── 01_eda.ipynb                  # Exploratory Data Analysis
+│   ├── 02_preprocessing.ipynb        # Data cleaning pipeline
+│   ├── 03_feature_engineering.ipynb  # Feature creation & selection
+│   ├── 04_model_training.ipynb       # Train 3 classifiers
+│   ├── 05_evaluation.ipynb           # Full evaluation & comparison
+│   └── 06_tuning_and_insights.ipynb  # GridSearchCV & business insights
+├── src/
+│   ├── preprocessing.py          # Missing values, outliers, encoding, scaling
+│   ├── feature_engineering.py    # Age bins, credit/month, duration category
+│   ├── model.py                  # Train LR, DT, RF models
+│   ├── evaluation.py             # Metrics, ROC curves, confusion matrices
+│   └── prediction_pipeline.py    # End-to-end prediction pipeline
+├── models/                # Saved trained models (.joblib)
+└── visualizations/        # 13 generated plots (PNG)
 ```
+
+## 📈 Results
+
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.6800 | 0.8167 | 0.7000 | 0.7538 | 0.7518 |
+| Decision Tree | 0.6250 | 0.8421 | 0.5714 | 0.6809 | 0.6946 |
+| Random Forest | 0.7250 | 0.7742 | 0.8571 | 0.8136 | 0.7750 |
+| **Random Forest (Tuned)** | **0.7200** | **0.8182** | **0.7714** | **0.7941** | **0.7783** |
+
+**🏆 Best Model:** Random Forest (Tuned) — AUC = 0.7783
+
+### Sample Visualizations
+
+- **ROC Curves** — All models compared on one plot
+- **Confusion Matrices** — Per-model TP/TN/FP/FN breakdown
+- **Feature Importance** — Top 15 predictive features
+- **Correlation Heatmap** — Numerical feature relationships
 
 ## 🚀 Getting Started
 
-### 1. Install Python
-Download Python 3.11+ from [python.org](https://www.python.org/downloads/) — **check "Add Python to PATH"** during installation.
-
-### 2. Create Virtual Environment
+### 1. Create & Activate Virtual Environment
 ```bash
 cd "Task 1"
 python -m venv venv
-venv\Scripts\activate       # Windows
+.\venv\Scripts\activate       # Windows
 ```
 
-### 3. Install Dependencies
+### 2. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Launch Jupyter
+### 3. Run Notebooks (in order)
 ```bash
 jupyter notebook
+# Open notebooks 01 → 06 sequentially
 ```
 
-## 📊 Models Implemented
+### 4. Use Prediction Pipeline
+```python
+from src.prediction_pipeline import predict_creditworthiness
 
-| Model | Description |
-|---|---|
-| Logistic Regression | Baseline linear classifier |
-| Decision Tree | Rule-based interpretable model |
-| Random Forest | Ensemble of decision trees |
-| SVM *(optional)* | Support vector classifier |
-
-## 📈 Evaluation Metrics
-
-- Accuracy, Precision, Recall, F1-Score
-- ROC-AUC Curve
-- Confusion Matrix
-- Feature Importance Analysis
+result = predict_creditworthiness({
+    "duration": 24, "credit_amount": 5000, "age": 35,
+    "installment_commitment": 2, "residence_since": 3,
+    "existing_credits": 1, "num_dependents": 1,
+    "credit_per_month": 208.3, "high_installment": 0,
+})
+print(result)
+# {'prediction': 'GOOD', 'confidence': '73.2%', 'risk_level': 'MEDIUM RISK'}
+```
 
 ## 📌 Key Deliverables
 
 - [x] Project structure initialized
-- [ ] Dataset loaded & explored (EDA)
-- [ ] Data preprocessing pipeline
-- [ ] Feature engineering
-- [ ] Model training & comparison
-- [ ] Hyperparameter tuning
-- [ ] Business insights & interpretation
-- [ ] Final documentation
+- [x] Dataset loaded & explored (EDA)
+- [x] Data preprocessing pipeline
+- [x] Feature engineering (5 derived features)
+- [x] Model training (LR, DT, RF)
+- [x] Model evaluation & comparison
+- [x] Hyperparameter tuning (GridSearchCV)
+- [x] Business insights & feature importance
+- [x] Prediction pipeline
+- [x] Final documentation
 
 ## 📝 License
 
